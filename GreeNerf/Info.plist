@@ -20,6 +20,8 @@
     <true/>
     <key>NSAccessibilityUsageDescription</key>
     <string>GreeNerf needs Accessibility access to intercept clicks on the green window button and resize windows instead of entering full-screen mode.</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
     <key>LSMinimumSystemVersion</key>
     <string>13.0</string>
 </dict>

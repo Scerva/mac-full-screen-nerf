@@ -1,4 +1,5 @@
 build/
+AppIcon.iconset/
 .DS_Store
 *.o
 *.d

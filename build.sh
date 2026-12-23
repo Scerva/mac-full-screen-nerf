@@ -76,8 +76,9 @@ swiftc \
     -framework ServiceManagement \
     -O
 
-echo "==> Copying Info.plist"
+echo "==> Copying Info.plist and icon"
 cp "$SRC/Info.plist" "$APP/Contents/Info.plist"
+cp "$SRC/AppIcon.icns" "$APP/Contents/Resources/AppIcon.icns"
 
 # ---------------------------------------------------------------------------
 # Sign
