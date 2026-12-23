@@ -28,7 +28,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     func buildMenu() {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        statusItem.button?.title = "⬜"
+        statusItem.button?.image = makeMenuBarIcon()
+        statusItem.button?.title = ""
 
         let menu = NSMenu()
         menu.addItem(withTitle: "GreeNerf", action: nil, keyEquivalent: "")
@@ -144,6 +145,7 @@ Privacy & Security → Accessibility. Relaunch the app afterwards.
 
         Timer.scheduledTimer(withTimeInterval: 2.0, repeats: true) { [weak self] _ in
             self?.reenableTapIfNeeded()
+            self?.purgeDeadSnapshots()
         }
     }
 
@@ -152,6 +154,11 @@ Privacy & Security → Accessibility. Relaunch the app afterwards.
         if !CGEvent.tapIsEnabled(tap: tap) {
             CGEvent.tapEnable(tap: tap, enable: true)
         }
+    }
+
+    func purgeDeadSnapshots() {
+        let livePIDs = Set(NSWorkspace.shared.runningApplications.map { $0.processIdentifier })
+        snapshots.keys.filter { !livePIDs.contains($0) }.forEach { snapshots.removeValue(forKey: $0) }
     }
 
     // MARK: Event handling
@@ -338,6 +345,56 @@ Privacy & Security → Accessibility. Relaunch the app afterwards.
                abs(a.origin.y - b.origin.y) < threshold &&
                abs(a.width  - b.width)  < threshold &&
                abs(a.height - b.height) < threshold
+    }
+
+    // MARK: Menu bar icon
+
+    func makeMenuBarIcon() -> NSImage {
+        let size: CGFloat = 18
+        let image = NSImage(size: NSSize(width: size, height: size), flipped: false) { rect in
+            guard let ctx = NSGraphicsContext.current?.cgContext else { return false }
+
+            // Draw in a 100-unit space then scale
+            ctx.saveGState()
+            let scale = size / 100.0
+            ctx.scaleBy(x: scale, y: scale)
+            // Flip Y (draw coords are y-up, our path is y-down)
+            ctx.translateBy(x: 0, y: 100)
+            ctx.scaleBy(x: 1, y: -1)
+
+            let sw: CGFloat = 10  // stroke width in 100-unit space (scales to ~1.8pt)
+
+            // Pinched circle, Option C, rotated 45° — same math as gen_icon.swift
+            let cx: CGFloat = 50, cy: CGFloat = 50
+            let c = CGFloat(0.70710678)
+            func r(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
+                CGPoint(x: cx + (x-cx)*c - (y-cy)*c, y: cy + (x-cx)*c + (y-cy)*c)
+            }
+            let path = CGMutablePath()
+            path.move(to: r(50,8))
+            path.addCurve(to: r(90,50), control1: r(80,8),  control2: r(96,24))
+            path.addCurve(to: r(50,92), control1: r(96,76), control2: r(80,92))
+            path.addCurve(to: r(10,50), control1: r(20,92), control2: r(4,76))
+            path.addCurve(to: r(50,8),  control1: r(4,24),  control2: r(20,8))
+            path.closeSubpath()
+
+            ctx.setLineWidth(sw)
+            ctx.setLineCap(.round)
+            ctx.setLineJoin(.round)
+            ctx.addPath(path)
+            ctx.strokePath()
+
+            // Diagonal line top-left → bottom-right
+            ctx.move(to: CGPoint(x: 29, y: 29))
+            ctx.addLine(to: CGPoint(x: 71, y: 71))
+            ctx.strokePath()
+
+            ctx.restoreGState()
+            return true
+        }
+        // Template image: macOS recolours it for dark/light mode automatically
+        image.isTemplate = true
+        return image
     }
 }
 
