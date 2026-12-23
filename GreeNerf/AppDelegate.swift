@@ -31,7 +31,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         statusItem.button?.title = "⬜"
 
         let menu = NSMenu()
-        menu.addItem(withTitle: "GreenButton", action: nil, keyEquivalent: "")
+        menu.addItem(withTitle: "GreeNerf", action: nil, keyEquivalent: "")
         menu.addItem(.separator())
 
         let toggle = NSMenuItem(title: "Enabled", action: #selector(toggleEnabled), keyEquivalent: "")
@@ -94,10 +94,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         let alert = NSAlert()
         alert.messageText = "Accessibility Access Required"
         alert.informativeText = """
-GreenButton intercepts clicks on the green window button to maximise windows \
+GreeNerf intercepts clicks on the green window button to maximise windows \
 instead of entering full-screen mode.
 
-To allow this, click "Open System Settings", then enable GreenButton under \
+To allow this, click "Open System Settings", then enable GreeNerf under \
 Privacy & Security → Accessibility. Relaunch the app afterwards.
 """
         alert.addButton(withTitle: "Open System Settings")

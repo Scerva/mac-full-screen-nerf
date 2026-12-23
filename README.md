@@ -1,4 +1,4 @@
-# GreenButton
+# GreeNerf
 
 A macOS menu bar app that makes the green window button maximise windows instead of entering full-screen mode. Option-click still triggers real full-screen, so you don't lose anything.
 
@@ -20,15 +20,15 @@ A macOS menu bar app that makes the green window button maximise windows instead
 
 ```bash
 bash build.sh
-open build/GreenButton.app
+open build/GreeNerf.app
 ```
 
 The first time you open the app it will explain what it needs and offer to open System Settings directly.
 
 **Grant Accessibility permission:**  
-System Settings → Privacy & Security → Accessibility → enable GreenButton
+System Settings → Privacy & Security → Accessibility → enable GreeNerf
 
-Then relaunch the app. The permission survives rebuilds because `build.sh` creates a stable self-signed certificate ("GreenButton Local Dev") in your login keychain and reuses it every time.
+Then relaunch the app. The permission survives rebuilds because `build.sh` creates a stable self-signed certificate ("GreeNerf Local Dev") in your login keychain and reuses it every time.
 
 ## Menu
 
@@ -50,11 +50,11 @@ Then relaunch the app. The permission survives rebuilds because `build.sh` creat
 ## Project layout
 
 ```
-GreenButton/
+GreeNerf/
   AppDelegate.swift   – all app logic
   main.swift          – NSApplication entry point
   Info.plist          – bundle metadata
 build.sh              – compile, bundle, sign
 build/
-  GreenButton.app     – output (gitignored)
+  GreeNerf.app     – output (gitignored)
 ```

@@ -2,16 +2,16 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-SRC="$SCRIPT_DIR/GreenButton"
+SRC="$SCRIPT_DIR/GreeNerf"
 BUILD="$SCRIPT_DIR/build"
-APP="$BUILD/GreenButton.app"
-BUNDLE_ID="com.scerva.GreenButton"
+APP="$BUILD/GreeNerf.app"
+BUNDLE_ID="com.scerva.GreeNerf"
 
 # ---------------------------------------------------------------------------
 # Codesign identity: use a stable ad-hoc-ish local cert so the Accessibility
 # permission survives rebuilds.  We create a self-signed cert once and reuse it.
 # ---------------------------------------------------------------------------
-CERT_NAME="GreenButton Local Dev"
+CERT_NAME="GreeNerf Local Dev"
 
 create_cert_if_needed() {
     if security find-certificate -c "$CERT_NAME" ~/Library/Keychains/login.keychain-db &>/dev/null; then
@@ -36,7 +36,7 @@ create_cert_if_needed() {
         -addext "extendedKeyUsage=codeSigning" \
         -addext "keyUsage=critical,digitalSignature" 2>/dev/null
 
-    P12_PASS="greenbutton-local"
+    P12_PASS="greenerf-local"
     openssl pkcs12 -export \
         -out     "$TMP/cert.p12" \
         -inkey   "$TMP/key.pem" \
@@ -68,7 +68,7 @@ echo "==> Compiling Swift"
 swiftc \
     "$SRC/AppDelegate.swift" \
     "$SRC/main.swift" \
-    -o "$APP/Contents/MacOS/GreenButton" \
+    -o "$APP/Contents/MacOS/GreeNerf" \
     -sdk "$(xcrun --show-sdk-path)" \
     -target arm64-apple-macos13.0 \
     -framework Cocoa \
@@ -94,4 +94,4 @@ codesign --force --deep \
 echo "==> Done: $APP"
 echo ""
 echo "If this is the first build, open System Settings → Privacy & Security → Accessibility"
-echo "and add GreenButton, then relaunch."
+echo "and add GreeNerf, then relaunch."

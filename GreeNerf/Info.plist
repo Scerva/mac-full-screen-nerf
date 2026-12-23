@@ -3,11 +3,11 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleExecutable</key>
-    <string>GreenButton</string>
+    <string>GreeNerf</string>
     <key>CFBundleIdentifier</key>
-    <string>com.scerva.GreenButton</string>
+    <string>com.scerva.GreeNerf</string>
     <key>CFBundleName</key>
-    <string>GreenButton</string>
+    <string>GreeNerf</string>
     <key>CFBundleVersion</key>
     <string>1</string>
     <key>CFBundleShortVersionString</key>
@@ -19,7 +19,7 @@
     <key>LSUIElement</key>
     <true/>
     <key>NSAccessibilityUsageDescription</key>
-    <string>GreenButton needs Accessibility access to intercept clicks on the green window button and resize windows instead of entering full-screen mode.</string>
+    <string>GreeNerf needs Accessibility access to intercept clicks on the green window button and resize windows instead of entering full-screen mode.</string>
     <key>LSMinimumSystemVersion</key>
     <string>13.0</string>
 </dict>
